@@ -1,0 +1,38 @@
+终端管家 v2 — 快速安装
+
+适用环境：Linux + GNOME Shell 46（例如本机的 Ubuntu 24.04）。
+
+推荐文件：terminal-manager-v2-gnome46.run
+将此文件复制到目标电脑，在它所在的目录打开终端，运行：
+
+  bash ./terminal-manager-v2-gnome46.run
+
+以当前桌面登录用户运行，不要使用 sudo。安装器会检查桌面版本及依赖，
+覆盖安装前自动备份旧插件，然后保存启用设置并尝试启用。
+首次安装或更新后，如顶栏没有变化，注销并重新登录一次。
+需要手动启用时运行：gnome-extensions enable terminal-manager@local
+缺少依赖时，安装器会显示应先安装的系统软件包。
+
+其他操作：
+  bash ./terminal-manager-v2-gnome46.run --check
+  bash ./terminal-manager-v2-gnome46.run --extract ./terminal-manager-source
+  bash ./terminal-manager-v2-gnome46.run --no-enable
+
+另附标准 GNOME 扩展包：terminal-manager@local.shell-extension.zip
+可使用 GNOME 扩展工具安装：
+  gnome-extensions install --force ./terminal-manager@local.shell-extension.zip
+  （如刚安装的扩展尚未被桌面识别，请注销并重新登录）
+  gnome-extensions enable terminal-manager@local
+
+安装目录：$XDG_DATA_HOME/gnome-shell/extensions/terminal-manager@local
+默认目录：~/.local/share/gnome-shell/extensions/terminal-manager@local
+旧版备份：同一个数据目录下的 terminal-manager-installer/backups/
+插件的设置和会话记录沿用目标电脑的现有数据。
+此分发包只包含插件源码、样式、设置定义和 GPL-3.0 许可证，
+不包含本机的终端记录、会话、窗口别名或个人配置。
+
+卸载插件：gnome-extensions uninstall terminal-manager@local
+该操作不主动清理单独保存的终端会话记录。
+
+源插件版本：2；UUID：terminal-manager@local；声明兼容 GNOME 46。
+完整性校验：在本目录运行 sha256sum -c SHA256SUMS。
